@@ -6,6 +6,7 @@ import { RouterOutlet } from '@angular/router';
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
+  standalone: true, //added after install
 })
 export class App {
   protected readonly title = signal('angular22-gtfoto');
