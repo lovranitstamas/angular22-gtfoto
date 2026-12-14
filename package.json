@@ -17,6 +17,7 @@
     "@angular/forms": "^22.3.0",
     "@angular/platform-browser": "^22.3.0",
     "@angular/router": "^22.3.0",
+    "@popperjs/core": "^2.11.8",
     "bootstrap": "^5.3.9",
     "moment": "^2.31.0",
     "moment-timezone": "^0.6.6",
