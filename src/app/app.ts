@@ -10,6 +10,10 @@ import {IconProp} from '@fortawesome/fontawesome-svg-core';
 import {TooltipModule} from 'ngx-bootstrap/tooltip';
 import {AccordionModule} from 'ngx-bootstrap/accordion';
 
+//animation
+import {afterNextRender, Injector} from '@angular/core';
+import {ViewportScroller} from '@angular/common';
+
 @Component({
   imports: [
     RouterOutlet,
@@ -31,4 +35,41 @@ export class App {
   // TODO: WebStorm incorrectly expects a ModelSignal instead of an IconProp.
   // This workaround should be removed once the IDE issue is fixed
   faCoffee: ModelSignal<any> = model<IconProp | undefined>(faCoffee);
+
+  // Angular 22 has built-in animation support (animate.enter / animate.leave).
+  // The @angular/animations package is no longer required.
+
+  // Controls the visibility of the animated box (initially hidden).
+  protected readonly visible = signal(false);
+
+  constructor(
+    // Angular's built-in scrolling service.
+    private readonly scroller: ViewportScroller,
+    // Provides the injection context for afterNextRender().
+    private readonly injector: Injector
+  ) {
+  }
+
+  // Toggles the visibility of the box.
+  protected toggle(): void {
+    this.visible.update(value => !value);
+
+    // Scroll only when the box becomes visible.
+    if (this.visible()) {
+
+      // Wait until Angular has rendered the box in the DOM.
+      afterNextRender(() => {
+        this.scrollToBox();
+
+        // Explicitly provide the injection context because
+        // afterNextRender() is called outside the constructor.
+      }, {injector: this.injector});
+    }
+  }
+
+  protected scrollToBox(): void {
+    this.scroller.scrollToAnchor('animated-box', {
+      behavior: 'smooth'
+    });
+  }
 }

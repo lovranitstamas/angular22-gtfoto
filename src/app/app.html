@@ -243,20 +243,20 @@
     <div class="right-side">
       <div class="pill-group">
         @for (item of [
-        { title: 'Explore the Docs', link: 'https://angular.dev' },
-        { title: 'Learn with Tutorials', link: 'https://angular.dev/tutorials' },
-        { title: 'Prompt and best practices for AI', link: 'https://angular.dev/ai/develop-with-ai'},
-        { title: 'CLI Docs', link: 'https://angular.dev/tools/cli' },
-        { title: 'Angular Language Service', link: 'https://angular.dev/tools/language-service' },
-        { title: 'Angular DevTools', link: 'https://angular.dev/tools/devtools' },
+          {title: 'Explore the Docs', link: 'https://angular.dev'},
+          {title: 'Learn with Tutorials', link: 'https://angular.dev/tutorials'},
+          {title: 'Prompt and best practices for AI', link: 'https://angular.dev/ai/develop-with-ai'},
+          {title: 'CLI Docs', link: 'https://angular.dev/tools/cli'},
+          {title: 'Angular Language Service', link: 'https://angular.dev/tools/language-service'},
+          {title: 'Angular DevTools', link: 'https://angular.dev/tools/devtools'},
         ]; track item.title) {
-        <a
-          class="pill"
-          [href]="item.link"
-          target="_blank"
-          rel="noopener"
-        >
-          <span>{{ item.title }}</span>
+          <a
+            class="pill"
+            [href]="item.link"
+            target="_blank"
+            rel="noopener"
+          >
+            <span>{{ item.title }}</span>
             <svg
               xmlns="http://www.w3.org/2000/svg"
               height="14"
@@ -383,6 +383,28 @@
   </accordion>
 </p>
 
+<hr>
+
+<p>Built-in animation</p>
+<div class="container mt-4">
+
+  <button class="btn btn-primary" (click)="toggle()">
+    {{ visible() ? 'Hide' : 'Show' }}
+  </button>
+
+  @if (visible()) {
+    <div class="alert alert-success mt-3"
+         id="animated-box"
+         animate.enter="fade-in"
+         animate.leave="fade-out"
+         >
+
+      Hello Angular 22!
+
+    </div>
+  }
+
+</div>
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
 <!-- * * * * * * * * * * * The content above * * * * * * * * * * * * -->
 <!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * * -->
