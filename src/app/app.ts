@@ -1,12 +1,24 @@
 import {Component, model, ModelSignal, signal} from '@angular/core';
 import {RouterOutlet} from '@angular/router';
 
-import {FontAwesomeModule} from '@fortawesome/angular-fontawesome';
+//fortawesome/angular-fontawesome
+import {FontAwesomeModule} from '@fortawesome/angular-fontawesome'; //fa-icon
 import {faCoffee} from '@fortawesome/free-solid-svg-icons';
 import {IconProp} from '@fortawesome/fontawesome-svg-core';
 
+//ngx-bootstrap
+import {TooltipModule} from 'ngx-bootstrap/tooltip';
+import {AccordionModule} from 'ngx-bootstrap/accordion';
+
 @Component({
-  imports: [RouterOutlet, FontAwesomeModule],
+  imports: [
+    RouterOutlet,
+
+    FontAwesomeModule,
+
+    TooltipModule,
+    AccordionModule
+  ],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
