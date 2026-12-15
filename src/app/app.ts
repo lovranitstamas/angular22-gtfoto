@@ -14,6 +14,10 @@ import {AccordionModule} from 'ngx-bootstrap/accordion';
 import {afterNextRender, Injector} from '@angular/core';
 import {ViewportScroller} from '@angular/common';
 
+//CDK
+import {CdkDrag} from '@angular/cdk/drag-drop';
+import {ClipboardModule} from '@angular/cdk/clipboard';
+
 @Component({
   imports: [
     RouterOutlet,
@@ -21,7 +25,10 @@ import {ViewportScroller} from '@angular/common';
     FontAwesomeModule,
 
     TooltipModule,
-    AccordionModule
+    AccordionModule,
+
+    CdkDrag,
+    ClipboardModule
   ],
   selector: 'app-root',
   styleUrl: './app.scss',

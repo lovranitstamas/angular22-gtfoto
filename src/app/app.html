@@ -7,7 +7,7 @@
 <!-- * * * * * * * to get started with your project! * * * * * * * -->
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
 
-<style>
+<style xmlns="http://www.w3.org/1999/html">
   :host {
     --bright-blue: oklch(51.01% 0.274 263.83);
     --electric-violet: oklch(53.18% 0.28 296.97);
@@ -397,12 +397,28 @@
          id="animated-box"
          animate.enter="fade-in"
          animate.leave="fade-out"
-         >
-
+    >
       Hello Angular 22!
-
     </div>
   }
+
+</div>
+
+<hr>
+
+<p>CDK</p>
+<div>
+
+  <div cdkDrag class="btn btn-primary">
+    Drag me!
+  </div>
+
+  <p>
+    <button class="btn btn-success"
+            cdkCopyToClipboard="Hello Angular 22!">
+      Copy text
+    </button>
+  </p>
 
 </div>
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
