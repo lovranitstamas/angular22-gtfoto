@@ -18,6 +18,9 @@ import {ViewportScroller} from '@angular/common';
 import {CdkDrag} from '@angular/cdk/drag-drop';
 import {ClipboardModule} from '@angular/cdk/clipboard';
 
+//Angular Material
+import {MatSlideToggle} from '@angular/material/slide-toggle';
+
 @Component({
   imports: [
     RouterOutlet,
@@ -28,7 +31,9 @@ import {ClipboardModule} from '@angular/cdk/clipboard';
     AccordionModule,
 
     CdkDrag,
-    ClipboardModule
+    ClipboardModule,
+
+    MatSlideToggle
   ],
   selector: 'app-root',
   styleUrl: './app.scss',
