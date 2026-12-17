@@ -21,6 +21,9 @@ import {ClipboardModule} from '@angular/cdk/clipboard';
 //Angular Material
 import {MatSlideToggle} from '@angular/material/slide-toggle';
 
+//Ng-bootstrap
+import {NgbRating} from '@ng-bootstrap/ng-bootstrap';
+
 @Component({
   imports: [
     RouterOutlet,
@@ -33,7 +36,9 @@ import {MatSlideToggle} from '@angular/material/slide-toggle';
     CdkDrag,
     ClipboardModule,
 
-    MatSlideToggle
+    MatSlideToggle,
+
+    NgbRating
   ],
   selector: 'app-root',
   styleUrl: './app.scss',
@@ -42,7 +47,7 @@ import {MatSlideToggle} from '@angular/material/slide-toggle';
 })
 export class App {
   protected readonly title = signal('angular22-gtfoto');
-
+  protected readonly rating = signal(3);
 
   // TODO: WebStorm incorrectly expects a ModelSignal instead of an IconProp.
   // This workaround should be removed once the IDE issue is fixed

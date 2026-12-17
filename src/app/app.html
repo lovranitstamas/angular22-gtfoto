@@ -427,6 +427,21 @@
 <mat-slide-toggle>
   Enable notifications
 </mat-slide-toggle>
+
+<hr>
+
+<p>ng-bootstrap</p>
+- [rate]="rating()" – TypeScriptből átadja az értéket a komponensnek.<br>
+- (rateChange)="rating.set($event)" – kattintáskor visszaadja az új értéket a TypeScriptnek.<br>
+- $event – a kiválasztott csillagérték, például 4.<br>
+<ngb-rating
+  class="text-warning fs-2"
+  [rate]="rating()"
+  (rateChange)="rating.set($event)"
+  [max]="5">
+</ngb-rating>
+
+<p>Rating: {{ rating() }}/5</p>
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
 <!-- * * * * * * * * * * * The content above * * * * * * * * * * * * -->
 <!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * * -->
