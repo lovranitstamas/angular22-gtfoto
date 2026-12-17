@@ -23,6 +23,8 @@ import {MatSlideToggle} from '@angular/material/slide-toggle';
 
 //Ng-bootstrap
 import {NgbRating} from '@ng-bootstrap/ng-bootstrap';
+import {MatIcon} from '@angular/material/icon';
+import {MatButton} from '@angular/material/button';
 
 @Component({
   imports: [
@@ -38,7 +40,10 @@ import {NgbRating} from '@ng-bootstrap/ng-bootstrap';
 
     MatSlideToggle,
 
-    NgbRating
+    NgbRating,
+
+    MatIcon,
+    MatButton
   ],
   selector: 'app-root',
   styleUrl: './app.scss',
