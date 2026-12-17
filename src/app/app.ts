@@ -26,24 +26,36 @@ import {NgbRating} from '@ng-bootstrap/ng-bootstrap';
 import {MatIcon} from '@angular/material/icon';
 import {MatButton} from '@angular/material/button';
 
+//Ngx-editor
+import {Editor, NgxEditorComponent, NgxEditorMenuComponent, Toolbar} from 'ngx-editor';
+import {FormsModule} from '@angular/forms';
+
 @Component({
   imports: [
     RouterOutlet,
 
     FontAwesomeModule,
 
+    //Ngx-bootstrap
     TooltipModule,
     AccordionModule,
 
+    //CDK
     CdkDrag,
     ClipboardModule,
 
+    //Angular Material
     MatSlideToggle,
 
+    //Ng-bootstrap
     NgbRating,
-
     MatIcon,
-    MatButton
+    MatButton,
+
+    //Ngx-editor
+    FormsModule,
+    NgxEditorMenuComponent,
+    NgxEditorComponent
   ],
   selector: 'app-root',
   styleUrl: './app.scss',
@@ -93,5 +105,35 @@ export class App {
     this.scroller.scrollToAnchor('animated-box', {
       behavior: 'smooth'
     });
+  }
+
+  //Editor
+  protected editor!: Editor;
+  protected html: string = '<p>Hello Angular 22!</p>';
+  protected toolbar: Toolbar = [
+    ['bold', 'italic'],
+    ['underline', 'strike'],
+    ['code', 'blockquote'],
+    ['ordered_list', 'bullet_list'],
+    [{ heading: ['h1', 'h2', 'h3', 'h4'] }],
+    ['link', 'image'],
+    ['text_color', 'background_color'],
+    ['align_left', 'align_center', 'align_right'],
+    ['undo', 'redo']
+  ];
+
+  // Initialize the editor.
+  ngOnInit(): void {
+    this.editor = new Editor();
+  }
+
+  // Destroy the editor to release resources.
+  ngOnDestroy(): void {
+    this.editor.destroy();
+  }
+
+  // Get the generated HTML content.
+  protected save(): void {
+    console.log(this.html);
   }
 }

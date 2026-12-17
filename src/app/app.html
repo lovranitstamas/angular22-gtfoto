@@ -442,13 +442,6 @@
 </ngb-rating>
 
 <p>Rating: {{ rating() }}/5</p>
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * * The content above * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * * -->
-<!-- * * * * * * * * * * and can be replaced.  * * * * * * * * * * * -->
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * End of Placeholder  * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
 
 <hr>
 <p>material-icons</p>
@@ -468,5 +461,39 @@
     Save
   </button>
 </p>
+
+<div class="container mt-4">
+
+  <h3>Text editor</h3>
+
+  <div class="NgxEditor__Wrapper">
+
+    <ngx-editor-menu
+      [editor]="editor"
+      [toolbar]="toolbar">
+    </ngx-editor-menu>
+
+    <ngx-editor
+      [editor]="editor"
+      [(ngModel)]="html"
+      [placeholder]="'Enter text here...'">
+    </ngx-editor>
+
+  </div>
+
+  <button class="btn btn-success mt-3"
+          (click)="save()">
+    Save
+  </button>
+
+  <hr>
+
+  <h3>HTML source</h3>
+  <pre>{{ html }}</pre>
+
+  <h3>Preview</h3>
+  <div [innerHTML]="html"></div>
+
+</div>
 
 <router-outlet/>
