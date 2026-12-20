@@ -17,3 +17,11 @@
   from { opacity: 1; }
   to { opacity: 0; }
 }
+
+
+.google-map {
+  width: 100%;
+  min-height: 450px;
+  border-radius: 8px;
+  overflow: hidden;
+}

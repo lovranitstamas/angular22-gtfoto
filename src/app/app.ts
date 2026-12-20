@@ -1,4 +1,4 @@
-import {Component, model, ModelSignal, signal} from '@angular/core';
+import {Component, ElementRef, model, ModelSignal, signal, viewChild} from '@angular/core';
 import {RouterOutlet} from '@angular/router';
 
 //fortawesome/angular-fontawesome
@@ -29,6 +29,9 @@ import {MatButton} from '@angular/material/button';
 //Ngx-editor
 import {Editor, NgxEditorComponent, NgxEditorMenuComponent, Toolbar} from 'ngx-editor';
 import {FormsModule} from '@angular/forms';
+
+//Google Maps
+import {importLibrary, setOptions} from '@googlemaps/js-api-loader';
 
 @Component({
   imports: [
@@ -82,6 +85,11 @@ export class App {
     // Provides the injection context for afterNextRender().
     private readonly injector: Injector
   ) {
+    // Initialize the map after Angular has rendered the DOM.
+    // Google Maps
+    afterNextRender(() => {
+      void this.initMap();
+    });
   }
 
   // Toggles the visibility of the box.
@@ -115,7 +123,7 @@ export class App {
     ['underline', 'strike'],
     ['code', 'blockquote'],
     ['ordered_list', 'bullet_list'],
-    [{ heading: ['h1', 'h2', 'h3', 'h4'] }],
+    [{heading: ['h1', 'h2', 'h3', 'h4']}],
     ['link', 'image'],
     ['text_color', 'background_color'],
     ['align_left', 'align_center', 'align_right'],
@@ -135,5 +143,46 @@ export class App {
   // Get the generated HTML content.
   protected save(): void {
     console.log(this.html);
+  }
+
+  //Google Maps -------------------------------------
+  private readonly mapContainer =
+    viewChild.required<ElementRef<HTMLDivElement>>('mapContainer');
+
+
+  private async initMap(): Promise<void> {
+
+    // Configure the Google Maps API.
+    setOptions({
+      key: 'AIzaSyAOW6vEOd0ETEtbQOOuDibTQ2V0-6TT58w',
+      v: 'weekly',
+      language: 'hu',
+      region: 'HU'
+    });
+
+    // Load the required Google Maps libraries.
+    const {Map} = await importLibrary('maps');
+    const {AdvancedMarkerElement} = await importLibrary('marker');
+
+    // Set the coordinates of Győr.
+    const position = {
+      lat: 47.6875,
+      lng: 17.6504
+    };
+
+    // Create the map.
+    const map = new Map(this.mapContainer().nativeElement, {
+      center: position,
+      zoom: 14,
+      mapId: 'DEMO_MAP_ID'
+    });
+
+    // Add a marker to the map.
+    new AdvancedMarkerElement({
+      map: map,
+      position: position,
+      title: 'Győr'
+    });
+
   }
 }
