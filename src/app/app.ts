@@ -33,6 +33,14 @@ import {FormsModule} from '@angular/forms';
 //Google Maps
 import {importLibrary, setOptions} from '@googlemaps/js-api-loader';
 
+//Calendar
+import {FullCalendarModule, CalendarOptions} from '@fullcalendar/angular';
+
+import dayGridPlugin from '@fullcalendar/angular/daygrid';
+import timeGridPlugin from '@fullcalendar/angular/timegrid';
+import interactionPlugin from '@fullcalendar/angular/interaction';
+import themePlugin from '@fullcalendar/angular/themes/monarch';
+
 @Component({
   imports: [
     RouterOutlet,
@@ -58,7 +66,10 @@ import {importLibrary, setOptions} from '@googlemaps/js-api-loader';
     //Ngx-editor
     FormsModule,
     NgxEditorMenuComponent,
-    NgxEditorComponent
+    NgxEditorComponent,
+
+    //Calendar
+    FullCalendarModule
   ],
   selector: 'app-root',
   styleUrl: './app.scss',
@@ -115,7 +126,7 @@ export class App {
     });
   }
 
-  //Editor
+  //Editor -----------------------------------
   protected editor!: Editor;
   protected html: string = '<p>Hello Angular 22!</p>';
   protected toolbar: Toolbar = [
@@ -185,4 +196,65 @@ export class App {
     });
 
   }
+
+  // Calendar ---------------------------------
+  // FullCalendar configuration.
+  protected calendarOptions: CalendarOptions = {
+    plugins: [
+      dayGridPlugin,
+      timeGridPlugin,
+      interactionPlugin,
+      themePlugin
+    ],
+
+    initialView: 'dayGridMonth',
+    initialDate: '2026-12-20',
+
+    firstDay: 1,
+    weekends: true,
+    editable: true,
+    selectable: true,
+    height: 650,
+
+    headerToolbar: {
+      left: 'prev,next today',
+      center: 'title',
+      right: 'dayGridMonth,timeGridWeek,timeGridDay'
+    },
+
+    // Calendar events.
+    events: [
+      {
+        title: 'Meeting',
+        start: '2026-12-21T10:00:00',
+        color: '#0d6efd'
+      },
+      {
+        title: 'Christmas',
+        start: '2026-12-25',
+        color: '#198754'
+      },
+      {
+        title: 'Holiday',
+        start: '2026-12-28',
+        end: '2026-12-31',
+        color: '#dc3545'
+      }
+    ],
+
+    // Called when a date is clicked.
+    dateClick: (info) => {
+      console.log('Selected date:', info.dateStr);
+    },
+
+    // Called when an event is clicked.
+    eventClick: (info) => {
+      alert(info.event.title);
+    },
+
+    // Called when an event is moved.
+    eventDrop: (info) => {
+      console.log('New date:', info.event.start);
+    }
+  };
 }
