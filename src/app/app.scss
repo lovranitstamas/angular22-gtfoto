@@ -31,3 +31,23 @@ full-calendar {
   display: block;
   width: 100%;
 }
+
+//Lightbox2
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+
+  img {
+    width: 200px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: zoom-in;
+    transition: transform 0.3s ease;
+
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+}
