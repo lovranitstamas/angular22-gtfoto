@@ -1,1 +1,16 @@
 /* You can add global styles to this file, and also import other style files */
+
+// Fancybox right-side thumbnail panel.
+.fancybox__container:has(.fancybox__thumbs.is-scrollable) {
+  flex-direction: row;
+}
+
+.fancybox__thumbs.is-scrollable {
+  --f-thumbs-cols: 2;
+  --f-thumbs-gap: 4px;
+  --f-thumb-width: 100px;
+  --f-thumb-height: 75px;
+  --f-thumb-border-radius: 0;
+  --f-thumbs-bg: #222;
+  --f-thumb-selected-shadow: inset 0 0 0 3px #ff003c;
+}
