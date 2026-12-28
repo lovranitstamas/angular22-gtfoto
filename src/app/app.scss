@@ -51,3 +51,40 @@ full-calendar {
     }
   }
 }
+
+.fancy-gallery {
+  columns: 3;
+  column-gap: 15px;
+
+  a {
+    display: block;
+    break-inside: avoid;
+    margin-bottom: 15px;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    cursor: zoom-in;
+
+    transition: filter 0.3s ease;
+
+    &:hover {
+      filter: brightness(0.8);
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .fancy-gallery {
+    columns: 2;
+  }
+}
+
+@media (max-width: 480px) {
+  .fancy-gallery {
+    columns: 1;
+  }
+}

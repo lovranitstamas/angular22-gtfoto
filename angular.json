@@ -43,7 +43,9 @@
               "node_modules/@fullcalendar/angular/themes/monarch/theme.css",
               "node_modules/@fullcalendar/angular/themes/monarch/palettes/blue.css",
 
-              "node_modules/lightbox2/dist/css/lightbox.min.css"
+              "node_modules/lightbox2/dist/css/lightbox.min.css",
+
+              "node_modules/@fancyapps/ui/dist/fancybox/fancybox.css"
             ],
             "scripts": [
               "node_modules/lightbox2/dist/js/lightbox-plus-jquery.min.js"

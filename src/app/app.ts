@@ -41,6 +41,8 @@ import timeGridPlugin from '@fullcalendar/angular/timegrid';
 import interactionPlugin from '@fullcalendar/angular/interaction';
 import themePlugin from '@fullcalendar/angular/themes/monarch';
 
+import { Fancybox } from '@fancyapps/ui/dist/fancybox/';
+
 @Component({
   imports: [
     RouterOutlet,
@@ -99,7 +101,29 @@ export class App {
     // Initialize the map after Angular has rendered the DOM.
     // Google Maps
     afterNextRender(() => {
+      // Google Maps
       void this.initMap();
+
+      // Fancybox
+      Fancybox.bind('[data-fancybox="photo-gallery"]', {
+        Carousel: {
+          Thumbs: {
+            /*
+            type: 'scrollable',
+            showOnStart: false
+            */
+            type: 'classic',
+            showOnStart: true
+          },
+          Toolbar: {
+            display: {
+              left: ['counter'],
+              middle: [],
+              right: ['zoomIn', 'zoomOut', 'thumbs', 'close']
+            }
+          }
+        }
+      });
     });
   }
 
@@ -149,6 +173,9 @@ export class App {
   // Destroy the editor to release resources.
   ngOnDestroy(): void {
     this.editor.destroy();
+
+    // Clean up Fancybox event listeners.
+    Fancybox.unbind('[data-fancybox="photo-gallery"]');
   }
 
   // Get the generated HTML content.
@@ -257,4 +284,10 @@ export class App {
       console.log('New date:', info.event.start);
     }
   };
+
+  // Fancybox -----------------
+  protected readonly photos = [
+    { id: 1, src: 'https://lipsum.app/id/1/1600x1200', title: 'Photo 1' },
+    { id: 2, src: 'images/IMG_20261015_153455.jpg', title: 'Photo 2' }
+  ];
 }

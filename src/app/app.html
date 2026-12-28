@@ -516,17 +516,16 @@
 
 </div>
 
-
+<!-- Lightbox2 gallery -->
 <div class="container mt-4">
-
   <h3>Lightbox2 gallery</h3>
 
   <div class="gallery">
 
-    <a href="images/IMG_20261015_153053.jpg"
+    <a href="https://lipsum.app/id/1/1600x1200"
        data-lightbox="gallery"
        data-title="First photo">
-      <img src="images/IMG_20261015_153053.jpg" alt="First photo">
+      <img src="https://lipsum.app/id/1/1600x1200" alt="First photo">
     </a>
 
     <a href="images/IMG_20261015_153455.jpg"
@@ -536,7 +535,23 @@
     </a>
 
   </div>
+</div>
 
+<!-- Fancybox gallery -->
+<div class="container mt-4">
+  <h3>Fancybox gallery</h3>
+  <div class="fancy-gallery">
+
+    @for (photo of photos; track photo.id) {
+      <a [href]="photo.src"
+         data-fancybox="photo-gallery">
+
+        <img [src]="photo.src"
+             [alt]="'Photo ' + photo.id">
+      </a>
+    }
+
+  </div>
 </div>
 
 <router-outlet/>
