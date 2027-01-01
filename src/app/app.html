@@ -578,4 +578,80 @@
   Non-administrator content
 </div>
 
+<!--Image cropper-->
+<div class="container mt-4">
+
+  <h3>Image cropper</h3>
+
+  <input type="file"
+         class="form-control mb-3"
+         accept="image/*"
+         (change)="fileChangeEvent($event)">
+
+  @if (imageChangedEvent()) {
+
+    <div class="mb-3 d-flex flex-wrap gap-2">
+
+      <button class="btn btn-primary" (click)="rotateLeft()">
+        Rotate left
+      </button>
+
+      <button class="btn btn-primary" (click)="rotateRight()">
+        Rotate right
+      </button>
+
+      <button class="btn btn-secondary" (click)="zoomIn()">
+        Zoom in
+      </button>
+
+      <button class="btn btn-secondary" (click)="zoomOut()">
+        Zoom out
+      </button>
+
+      <button class="btn btn-danger" (click)="resetImage()">
+        Reset
+      </button>
+
+    </div>
+
+    <div class="row">
+
+      <div class="col-md-6">
+
+        <h4>Original image</h4>
+
+        <image-cropper
+          [imageChangedEvent]="imageChangedEvent()"
+          [maintainAspectRatio]="true"
+          [aspectRatio]="4 / 3"
+          [resizeToWidth]="1200"
+          [onlyScaleDown]="true"
+          [canvasRotation]="canvasRotation()"
+          [transform]="transform()"
+          [imageQuality]="95"
+          format="jpeg"
+          output="blob"
+          (imageCropped)="imageCropped($event)">
+        </image-cropper>
+
+      </div>
+
+      <div class="col-md-6">
+
+        <h4>Cropped image</h4>
+
+        @if (croppedImage()) {
+          <img [src]="croppedImage()"
+               class="cropped-image"
+               alt="Cropped image">
+        }
+
+      </div>
+
+    </div>
+
+  }
+
+</div>
+
 <router-outlet/>

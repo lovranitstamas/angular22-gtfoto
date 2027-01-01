@@ -52,6 +52,15 @@ import {
   NgxRolesService
 } from 'ngx-permissions';
 
+// NGX image cropper
+import {
+  ImageCropperComponent,
+  ImageCroppedEvent,
+  ImageTransform
+} from 'ngx-image-cropper';
+
+import {DomSanitizer, SafeUrl} from '@angular/platform-browser';
+
 @Component({
   imports: [
     RouterOutlet,
@@ -84,6 +93,9 @@ import {
 
     // NGX permission
     NgxPermissionsModule,
+
+    // NGX image cropper
+    ImageCropperComponent,
   ],
   selector: 'app-root',
   styleUrl: './app.scss',
@@ -321,5 +333,55 @@ export class App {
   // NGX permission -------------------
   private readonly permissionsService = inject(NgxPermissionsService);
   private readonly rolesService = inject(NgxRolesService);
+
+  // NGX image cropper -----------
+  private readonly sanitizer = inject(DomSanitizer);
+
+  protected readonly imageChangedEvent = signal<Event | null>(null);
+  protected readonly croppedImage = signal<SafeUrl | null>(null);
+  protected readonly transform = signal<ImageTransform>({});
+  protected readonly canvasRotation = signal(0);
+
+  protected fileChangeEvent(event: Event): void {
+    this.imageChangedEvent.set(event);
+    this.croppedImage.set(null);
+    this.transform.set({});
+    this.canvasRotation.set(0);
+  }
+
+  protected imageCropped(event: ImageCroppedEvent): void {
+    if (event.objectUrl) {
+      this.croppedImage.set(
+        this.sanitizer.bypassSecurityTrustUrl(event.objectUrl)
+      );
+    }
+  }
+
+  protected rotateLeft(): void {
+    this.canvasRotation.update(value => value - 1);
+  }
+
+  protected rotateRight(): void {
+    this.canvasRotation.update(value => value + 1);
+  }
+
+  protected zoomIn(): void {
+    this.transform.update(value => ({
+      ...value,
+      scale: (value.scale ?? 1) + 0.1
+    }));
+  }
+
+  protected zoomOut(): void {
+    this.transform.update(value => ({
+      ...value,
+      scale: Math.max(0.1, (value.scale ?? 1) - 0.1)
+    }));
+  }
+
+  protected resetImage(): void {
+    this.transform.set({});
+    this.canvasRotation.set(0);
+  }
 
 }
