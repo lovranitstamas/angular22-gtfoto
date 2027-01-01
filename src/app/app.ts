@@ -41,7 +41,16 @@ import timeGridPlugin from '@fullcalendar/angular/timegrid';
 import interactionPlugin from '@fullcalendar/angular/interaction';
 import themePlugin from '@fullcalendar/angular/themes/monarch';
 
-import { Fancybox } from '@fancyapps/ui/dist/fancybox/';
+// Fancybox
+import {Fancybox} from '@fancyapps/ui/dist/fancybox/';
+
+// NGX permission
+import {inject} from '@angular/core';
+import {
+  NgxPermissionsModule,
+  NgxPermissionsService,
+  NgxRolesService
+} from 'ngx-permissions';
 
 @Component({
   imports: [
@@ -71,7 +80,10 @@ import { Fancybox } from '@fancyapps/ui/dist/fancybox/';
     NgxEditorComponent,
 
     //Calendar
-    FullCalendarModule
+    FullCalendarModule,
+
+    // NGX permission
+    NgxPermissionsModule,
   ],
   selector: 'app-root',
   styleUrl: './app.scss',
@@ -168,6 +180,21 @@ export class App {
   // Initialize the editor.
   ngOnInit(): void {
     this.editor = new Editor();
+
+    // NGX permission
+    // Load user permissions.
+    this.permissionsService.loadPermissions([
+      'VIEW_PHOTO',
+      'EDIT_PHOTO',
+      'DELETE_PHOTO'
+    ]);
+
+    // Define user roles.
+    this.rolesService.addRole('ADMIN', [
+      'VIEW_PHOTO',
+      'EDIT_PHOTO',
+      'DELETE_PHOTO'
+    ]);
   }
 
   // Destroy the editor to release resources.
@@ -287,7 +314,12 @@ export class App {
 
   // Fancybox -----------------
   protected readonly photos = [
-    { id: 1, src: 'https://lipsum.app/id/1/1600x1200', title: 'Photo 1' },
-    { id: 2, src: 'images/IMG_20261015_153455.jpg', title: 'Photo 2' }
+    {id: 1, src: 'https://lipsum.app/id/1/1600x1200', title: 'Photo 1'},
+    {id: 2, src: 'images/IMG_20261015_153455.jpg', title: 'Photo 2'}
   ];
+
+  // NGX permission -------------------
+  private readonly permissionsService = inject(NgxPermissionsService);
+  private readonly rolesService = inject(NgxRolesService);
+
 }

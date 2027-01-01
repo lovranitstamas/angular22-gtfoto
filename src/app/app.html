@@ -554,4 +554,28 @@
   </div>
 </div>
 
+<!-- ngxPermissions -->
+<button class="btn btn-primary"
+        *ngxPermissionsOnly="['VIEW_PHOTO']">
+  View photo
+</button>
+
+<button class="btn btn-warning"
+        *ngxPermissionsOnly="['EDIT_PHOTO']">
+  Edit photo
+</button>
+
+<button class="btn btn-danger"
+        *ngxPermissionsOnly="['DELETE_PHOTO']">
+  Delete photo
+</button>
+
+<div *ngxPermissionsOnly="['ADMIN']">
+  Administrator content
+</div>
+
+<div *ngxPermissionsExcept="['ADMIN']">
+  Non-administrator content
+</div>
+
 <router-outlet/>
