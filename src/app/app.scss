@@ -88,3 +88,21 @@ full-calendar {
     columns: 1;
   }
 }
+
+// NGX image cropper
+image-cropper {
+  display: block;
+  max-height: 500px;
+
+  --cropper-outline-color: rgba(0, 0, 0, 0.6);
+  --cropper-border: 2px solid #ffffff;
+  --cropper-resize-square-bg: #ffffff;
+}
+
+.cropped-image {
+  display: block;
+  max-width: 100%;
+  max-height: 500px;
+  object-fit: contain;
+  border-radius: 6px;
+}

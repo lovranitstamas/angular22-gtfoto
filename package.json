@@ -36,6 +36,8 @@
     "moment-timezone": "^0.6.6",
     "ngx-bootstrap": "^22.0.1",
     "ngx-editor": "^19.1.1",
+    "ngx-image-cropper": "^9.1.7",
+    "ngx-permissions": "^19.0.0",
     "rxjs": "~7.8.0",
     "temporal-polyfill": "^1.0.9",
     "tslib": "^2.3.0"
