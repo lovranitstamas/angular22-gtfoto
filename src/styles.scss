@@ -1,6 +1,6 @@
 /* You can add global styles to this file, and also import other style files */
 
-// Fancybox right-side thumbnail panel.
+// Fancybox - Right-side thumbnail panel (scrollable mode only)
 .fancybox__container:has(.fancybox__thumbs.is-scrollable) {
   flex-direction: row;
 }
