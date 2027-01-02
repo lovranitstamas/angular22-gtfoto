@@ -1,0 +1,351 @@
+<!-- Bootstrap-->
+<div>
+  <p>Bootstrap</p>
+  <p class="fw-bold">
+    BOLD
+  </p>
+</div>
+
+<!-- Fortawesome/angular-fontawesome-->
+<hr>
+<div>
+  <p>fortawesome/angular-fontawesome</p>
+  <fa-icon [(icon)]="faCoffee"></fa-icon>
+</div>
+
+<!-- Fortawesome/fontawesome-free-->
+<hr>
+<div>
+  <p>fortawesome/fontawesome-free</p>
+
+  <i class="fas fa-coffee"></i>
+  <i class="fa-solid fa-mug-saucer"></i>
+  <i class="fa-solid fa-user"></i>
+</div>
+
+<!-- Ngx-bootstrap -->
+<hr>
+<div>
+  <p>ngx-bootstrap</p>
+
+  <p>
+    <button type="button" class="btn btn-primary"
+            tooltip="Vivamus sagittis lacus vel augue laoreet rutrum faucibus."
+            placement="right">
+      Simple demo
+    </button>
+  </p>
+
+  <p>
+    <accordion [closeOthers]="true">
+      <accordion-group heading="Bemutatkozás">
+        Bemutatkozó szöveg.
+      </accordion-group>
+
+      <accordion-group heading="Szolgáltatások">
+        Szolgáltatások listája.
+      </accordion-group>
+
+      <accordion-group heading="Kapcsolat">
+        Elérhetőségek.
+      </accordion-group>
+    </accordion>
+  </p>
+</div>
+
+<!-- Built-in animation -->
+<hr>
+<div>
+  <p>Built-in animation</p>
+
+  <div class="container mt-4">
+
+    <button class="btn btn-primary" (click)="toggle()">
+      {{ visible() ? 'Hide' : 'Show' }}
+    </button>
+
+    @if (visible()) {
+      <div class="alert alert-success mt-3"
+           id="animated-box"
+           animate.enter="fade-in"
+           animate.leave="fade-out"
+      >
+        Hello Angular 22!
+      </div>
+    }
+
+  </div>
+</div>
+
+<!-- CDK -->
+<hr>
+<div>
+  <p>CDK</p>
+
+  <div cdkDrag class="btn btn-primary">
+    Drag me!
+  </div>
+
+  <p>
+    <button class="btn btn-success"
+            cdkCopyToClipboard="Hello Angular 22!">
+      Copy text
+    </button>
+  </p>
+
+</div>
+
+<!-- Angular Material -->
+<hr>
+<div>
+  <p>Angular Material</p>
+
+  <mat-slide-toggle>
+    Enable notifications
+  </mat-slide-toggle>
+
+</div>
+
+<!-- ng-bootstrap -->
+<hr>
+<div>
+  <p>ng-bootstrap</p>
+  - [rate]="rating()" – TypeScriptből átadja az értéket a komponensnek.<br>
+  - (rateChange)="rating.set($event)" – kattintáskor visszaadja az új értéket a TypeScriptnek.<br>
+  - $event – a kiválasztott csillagérték, például 4.<br>
+  <ngb-rating
+    class="text-warning fs-2"
+    [rate]="rating()"
+    (rateChange)="rating.set($event)"
+    [max]="5">
+  </ngb-rating>
+
+  <p>Rating: {{ rating() }}/5</p>
+</div>
+
+<!-- Angular Material + Material-icons -->
+<hr>
+<div>
+  <p>material-icons</p>
+
+  <p>
+    <mat-icon>home</mat-icon>
+    <mat-icon>favorite</mat-icon>
+    <mat-icon>settings</mat-icon>
+    <mat-icon>delete</mat-icon>
+    <mat-icon>search</mat-icon>
+    <mat-icon>person</mat-icon>
+  </p>
+
+  <p>
+    <button matButton="filled">
+      <mat-icon>save</mat-icon>
+      Save
+    </button>
+  </p>
+</div>
+
+<!-- Text editor -->
+<hr>
+<div class="container mt-4">
+
+  <h3>Text editor</h3>
+
+  <div class="NgxEditor__Wrapper">
+
+    <ngx-editor-menu
+      [editor]="editor"
+      [toolbar]="toolbar">
+    </ngx-editor-menu>
+
+    <ngx-editor
+      [editor]="editor"
+      [(ngModel)]="html"
+      [placeholder]="'Enter text here...'">
+    </ngx-editor>
+
+  </div>
+
+  <button class="btn btn-success mt-3"
+          (click)="save()">
+    Save
+  </button>
+
+  <hr>
+
+  <h3>HTML source</h3>
+  <pre>{{ html }}</pre>
+
+  <h3>Preview</h3>
+  <div [innerHTML]="html"></div>
+
+</div>
+
+<!-- Google Maps -->
+<hr>
+<div class="container">
+  <h3>Google Maps</h3>
+
+  <div #mapContainer class="google-map"></div>
+</div>
+
+<!-- FullCalendar -->
+<hr>
+<div class="container mt-4">
+
+  <h3>FullCalendar</h3>
+
+  <full-calendar
+    [options]="calendarOptions">
+  </full-calendar>
+
+</div>
+
+<!-- Lightbox2 gallery -->
+<hr>
+<div class="container mt-4">
+  <h3>Lightbox2 gallery</h3>
+
+  <div class="gallery">
+
+    <a href="https://lipsum.app/id/1/1600x1200"
+       data-lightbox="gallery"
+       data-title="First photo">
+      <img src="https://lipsum.app/id/1/1600x1200" alt="First photo">
+    </a>
+
+    <a href="images/IMG_20261015_153455.jpg"
+       data-lightbox="gallery"
+       data-title="Second photo">
+      <img src="images/IMG_20261015_153455.jpg" alt="Second photo">
+    </a>
+
+  </div>
+</div>
+
+<!-- Fancybox gallery -->
+<hr>
+<div class="container mt-4">
+  <h3>Fancybox gallery</h3>
+  <div class="fancy-gallery">
+
+    @for (photo of photos; track photo.id) {
+      <a [href]="photo.src"
+         data-fancybox="photo-gallery">
+
+        <img [src]="photo.src"
+             [alt]="'Photo ' + photo.id">
+      </a>
+    }
+
+  </div>
+</div>
+
+<!-- ngxPermissions -->
+<hr>
+<div>
+  <p>ngxPermissions</p>
+
+  <button class="btn btn-primary"
+          *ngxPermissionsOnly="['VIEW_PHOTO']">
+    View photo
+  </button>
+
+  <button class="btn btn-warning"
+          *ngxPermissionsOnly="['EDIT_PHOTO']">
+    Edit photo
+  </button>
+
+  <button class="btn btn-danger"
+          *ngxPermissionsOnly="['DELETE_PHOTO']">
+    Delete photo
+  </button>
+
+  <div *ngxPermissionsOnly="['ADMIN']">
+    Administrator content
+  </div>
+
+  <div *ngxPermissionsExcept="['ADMIN']">
+    Non-administrator content
+  </div>
+</div>
+
+<!--Image cropper-->
+<hr>
+<div class="container mt-4">
+
+  <h3>Image cropper</h3>
+
+  <input type="file"
+         class="form-control mb-3"
+         accept="image/*"
+         (change)="fileChangeEvent($event)">
+
+  @if (imageChangedEvent()) {
+
+    <div class="mb-3 d-flex flex-wrap gap-2">
+
+      <button class="btn btn-primary" (click)="rotateLeft()">
+        Rotate left
+      </button>
+
+      <button class="btn btn-primary" (click)="rotateRight()">
+        Rotate right
+      </button>
+
+      <button class="btn btn-secondary" (click)="zoomIn()">
+        Zoom in
+      </button>
+
+      <button class="btn btn-secondary" (click)="zoomOut()">
+        Zoom out
+      </button>
+
+      <button class="btn btn-danger" (click)="resetImage()">
+        Reset
+      </button>
+
+    </div>
+
+    <div class="row">
+
+      <div class="col-md-6">
+
+        <h4>Original image</h4>
+
+        <image-cropper
+          [imageChangedEvent]="imageChangedEvent()"
+          [maintainAspectRatio]="true"
+          [aspectRatio]="4 / 3"
+          [resizeToWidth]="1200"
+          [onlyScaleDown]="true"
+          [canvasRotation]="canvasRotation()"
+          [transform]="transform()"
+          [imageQuality]="95"
+          format="jpeg"
+          output="blob"
+          (imageCropped)="imageCropped($event)">
+        </image-cropper>
+
+      </div>
+
+      <div class="col-md-6">
+
+        <h4>Cropped image</h4>
+
+        @if (croppedImage()) {
+          <img [src]="croppedImage()"
+               class="cropped-image"
+               alt="Cropped image">
+        }
+
+      </div>
+
+    </div>
+
+  }
+
+</div>
+
+<router-outlet/>
+
